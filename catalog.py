@@ -7,9 +7,13 @@
 def add_material(title, subject, fmt):
     materials.append({"title": title, "subject": subject, "format": fmt})
 
-def show_all():
-    for m in materials:
-        print(f"{m['title']} | {m['subject']} | {m['format']}")
+def filter_materials(subject=None, fmt=None):
+    res = materials
+    if subject:
+        res = [m for m in res if m["subject"].lower() == subject.lower()]
+    if fmt:
+        res = [m for m in res if m["format"].lower() == fmt.lower()]
+    return res
 
 if __name__ == "__main__":
-    show_all()
+    print("Сүзгі (PDF):", filter_materials(fmt="PDF"))
