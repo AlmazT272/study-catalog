@@ -7,9 +7,8 @@
 def add_material(title, subject, fmt):
     materials.append({"title": title, "subject": subject, "format": fmt})
 
-def show_all():
-    for m in materials:
-        print(f"{m['title']} | {m['subject']} | {m['format']}")
+def search_by_title(query):
+    return [m for m in materials if query.lower() in m["title"].lower()]
 
 if __name__ == "__main__":
-    show_all()
+    print("Іздеу ('Git'):", search_by_title("Git"))
