@@ -5,11 +5,14 @@
 ]
 
 def add_material(title, subject, fmt):
-    materials.append({"title": title, "subject": subject, "format": fmt})
-
-def show_all():
     for m in materials:
-        print(f"{m['title']} | {m['subject']} | {m['format']}")
+        if m["title"].lower() == title.lower():
+            print("Бұл материал каталогта бар:", title)
+            return False
+    materials.append({"title": title, "subject": subject, "format": fmt})
+    return True
 
 if __name__ == "__main__":
-    show_all()
+    add_material("Git негіздері", "Бағдарламалау", "PDF")
+    add_material("SQL негіздері", "Бағдарламалау", "PDF")
+    print("Барлығы:", len(materials))
